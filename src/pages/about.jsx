@@ -200,53 +200,6 @@ const About = () => {
               </p>
             </div>
           </Card>
-          <br />
-          <h3>Current board members</h3>
-          <hr className="bg-deepblue" />
-          <Profileholder>
-            <Profile
-              image="/images/headshots/blankProfile.jpg"
-              name="Cynthia Holder"
-              desc="Client Relationship Executive who works for Manulife Financial, a leading international financial services group. Cynthia was drawn to the CILC because its programs promote diversity and highlight the similarities in our human experiences. As Maya Angelou said, 'We are more alike, my friends, than we are unalike'."
-            />
-            <Profile
-              image="/images/headshots/sanjum_hunjan.jpg"
-              name="Sanjum Hunjan"
-              desc="First-year medical student at McMaster University and recent graduate of the Biomedical Discovery & Commercialization undergraduate programme. Has been involved with the CILC since 2019. A passionate and engaged member of the community who actively contributes to promoting diversity and equity within all domains of Hamilton and area. Portrait of Janet Liu."
-            />
-            <Profile
-              image="/images/headshots/blankProfile.jpg"
-              name="Janet Liu"
-              desc="Current CILC Treasurer, associate at TD Securities, and an MBA graduate from DeGroote School of Business, McMaster University. Janet has been volunteering with the CILC since 2017."
-            />
-            <Profile
-              //   image="/images/headshots/isabellaMarchese.jpg"
-              image="/images/headshots/blankProfile.jpg"
-              name="Isabella Marchese"
-              desc="Chair of the By-Laws and Policies committee, Isabella has been a member of the CILC since 1994 because she firmly embraces the mission and vision of the CILC. Before becoming a board member, she frequently visited the CILC with her elementary and Immigrants Working Centre classes. She has served on the board as Vice President, President and on various committees during the 1990s-2010."
-            />
-            <Profile
-              image="/images/headshots/blankProfile.jpg"
-              name="Eric Noue"
-              desc="Procurement Executive who works for Manulife, a financial services firm with headquarters in Toronto. The mission statement and goals of the CILC are very much in line with Eric's values around diversity and inclusion. Eric is Chair of the CILC Strategy & Visioning Committee. Eric also volunteers his time coaching and mentoring boys basketball programs."
-            />
-            <Profile
-              //   image="/images/headshots/mikePaquet.png"
-              image="/images/headshots/blankProfile.jpg"
-              name="Mike Paquet"
-              desc="During his 27-year career in fund development, Mike Paquet has helped several community-based and grassroots non-profit groups throughout Southern Ontario to implement long-term sustainable fundraising and resource development programs. Mike has enabled several organizations to discover the enormous potential of major gift fundraising. Currently, Mike is the Chief Fundraising Strategist of People First Fundraising Solutions in Hamilton."
-            />
-            <Profile
-              image="/images/headshots/sahanah_thirukumar.jpg"
-              name="Sahanah Thirukumar"
-              desc="Honours Life Sciences (BSc) graduate from McMaster University. She has been a CILC volunteer since the fall of 2018. Sahanah aims to truly dedicate her skills and efforts to CILC's benevolent objectives and commit to promoting diversity, equity and inclusivity in our communities. Sahanah chairs the Communications Committee."
-            />
-            <Profile
-              image="/images/headshots/jason_townsend.jpg"
-              name="Jason Townsend"
-              desc="Honours Bachelor of Commerce (BCom) candidate at the DeGroote School of Business at McMaster University in Hamilton. Jason previously volunteered in the organization's finance team since 2019."
-            />
-          </Profileholder>
         </Section>
       </HeaderedPage>
     </>
