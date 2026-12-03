@@ -4,9 +4,9 @@ import ContentBoundary from "./ContentBoundary";
 
 const MainLayout = ({ children }) => {
   return (
-    <div className="grid grid-rows-[auto_1fr_auto] h-screen w-screen">
+    <div className="grid grid-rows-[auto_1fr_auto] h-screen w-screen ">
       <Navbar />
-      <ContentBoundary className="border-x border-gray-100">
+      <ContentBoundary className="xl:border-x xl:border-gray-200 shadow-2xl">
         <div className="flex flex-col">{children}</div>
       </ContentBoundary>
       <Footer />
