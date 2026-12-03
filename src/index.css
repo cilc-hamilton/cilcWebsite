@@ -1,18 +1,6 @@
 @import "tailwindcss";
 
 @theme {
-  /* legacy colors */
-  --color-cilcblue: #57abc4;
-  --color-cilcdarkblue: #358097;
-  --color-cilcgreen: #bdd84f;
-  --color-cilcpurple: #493c97;
-  --color-cilcred: #db1928;
-  --color-cilcmedblue: #0066cc;
-  --color-cilcgrey: #f0f0f0;
-  --color-cilcgray: #e0e0e0;
-  --color-deepblue: #213547;
-  --color-gold: #f7d000;
-
   /* redesign colors */
   --color-royal-purple: #51408b;
   --color-warm-white: #faf7ef;
@@ -31,6 +19,22 @@
   /* faded colors */
   --color-muted-green-overlay: #4a7a6044;
   --color-warm-white-overlay: #faf7ef66;
+
+  /* fonts */
+  --font-lora: "Lora Variable", serif;
+  --font-inter: "Inter Variable", sans-serif;
+
+  /* animation */
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
 }
 
 @layer components {
@@ -51,23 +55,27 @@
     min-height: 100vh;
     background-color: white;
     overflow-x: hidden;
+    font-family: "Inter Variable", sans-serif;
   }
 
   h1 {
     font-size: 2rem;
+    font-family: "Lora Variable", serif;
   }
   h2 {
     font-size: 0.8rem;
     text-align: center;
+    font-family: "Lora Variable", serif;
   }
   h3 {
     font-size: 1.2rem;
     font-weight: 600;
     width: 100%;
-    font-family: "Libre Baskerville", serif;
+    font-family: "Lora Variable", serif;
   }
   h4 {
     font-size: 1.2rem;
+    font-family: "Lora Variable", serif;
   }
   p {
     font-size: 1rem;
