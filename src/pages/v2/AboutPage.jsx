@@ -2,7 +2,7 @@ import MainLayout from "../../layouts/MainLayout";
 import Section from "../../layouts/Section";
 import { useState } from "react";
 import { cn } from "cn";
-import { FiAward, FiChevronDown, FiX } from "react-icons/fi";
+import { FiArrowUpRight, FiAward, FiChevronDown, FiX } from "react-icons/fi";
 
 const timeline = [
   {
@@ -63,7 +63,7 @@ const recognitions = [
   },
   {
     year: "2016",
-    text: "Governance Excellence Award • Capacity Canada and Cowan Foundation",
+    text: "Governance Hall of Fame Award • Capacity Canada and Cowan Foundation",
   },
   {
     year: "2018",
@@ -303,33 +303,67 @@ const AboutPage = () => {
         </div>
       </Section>
       <Section className="bg-buttercream">
-        <div className="flex flex-col gap-8 lg:flex-row lg:gap-20">
-          <div className="flex flex-col gap-4 lg:w-[400px] shrink-0">
-            <FiAward
-              size={30}
-              strokeWidth={1.5}
-              className="text-royal-purple"
-            />
-            <span className="text-royal-purple text-xs">
-              COMMUNITY RECOGNITION
-            </span>
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-4">
+            <div className="flex gap-2 items-center">
+              <FiAward
+                size={20}
+                strokeWidth={1.5}
+                className="text-royal-purple"
+              />
+              <span className="text-royal-purple text-xs">
+                COMMUNITY RECOGNITION
+              </span>
+            </div>
             <h2 className="text-royal-purple text-[32px] leading-10 lg:text-[40px] lg:leading-12 text-left">
               Celebrating years of community impact
             </h2>
           </div>
-          <ul className="flex flex-col flex-1 list-none">
-            {recognitions.map((recognition) => (
-              <li
-                key={recognition.year}
-                className="flex gap-5 lg:gap-7 py-3.5 border-b border-warm-stone text-sm lg:text-[15px] leading-[1.6]"
+
+          <div className="flex flex-col gap-8 lg:flex-row lg:gap-20">
+            <div className="flex flex-col gap-4 lg:w-[400px] shrink-0">
+              <a
+                href="https://capacitycanada.ca/hamilton-agency-wins-award-for-board-turnaround/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-4 w-fit"
               >
-                <span className="text-royal-purple font-semibold w-12 shrink-0">
-                  {recognition.year}
-                </span>
-                <span className="text-forest-olive">{recognition.text}</span>
-              </li>
-            ))}
-          </ul>
+                <figure className="flex flex-col gap-2">
+                  <img
+                    src="/images/v2/cilc_award.jpg"
+                    alt="CILC board members receiving the Governance Hall of Fame award"
+                    width={800}
+                    height={518}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full lg:w-[400px] h-auto rounded-xl shadow-lg group-hover:opacity-90"
+                  />
+                  <figcaption className="text-forest-olive text-xs leading-5 group-hover:underline">
+                    The CILC receiving a Governance Hall of Fame award from
+                    Capacity Canada and the Cowan Foundation.&nbsp;
+                    <FiArrowUpRight
+                      size={14}
+                      strokeWidth={2}
+                      className="inline-block"
+                    />
+                  </figcaption>
+                </figure>
+              </a>
+            </div>
+            <ul className="flex flex-col flex-1 list-none">
+              {recognitions.map((recognition) => (
+                <li
+                  key={recognition.year}
+                  className="flex gap-5 lg:gap-7 py-3.5 border-b border-warm-stone text-sm lg:text-[15px] leading-[1.6]"
+                >
+                  <span className="text-royal-purple font-semibold w-12 shrink-0">
+                    {recognition.year}
+                  </span>
+                  <span className="text-forest-olive">{recognition.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
       <Section
