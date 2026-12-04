@@ -17,6 +17,7 @@ import Videos from "./pages/videos.jsx";
 
 // V2 Pages
 import HomePage from "./pages/v2/HomePage.jsx";
+import AboutPage from "./pages/v2/AboutPage.jsx";
 
 function App() {
   return (
@@ -39,6 +40,7 @@ function App() {
           <Route path="/join-us/supporters" element={<Support />} />
           <Route path="/programmes" element={<Programmes />} />
           <Route path="/v2" element={<HomePage />} />
+          <Route path="/v2/about" element={<AboutPage />} />
         </Routes>
       </Router>
     </>
