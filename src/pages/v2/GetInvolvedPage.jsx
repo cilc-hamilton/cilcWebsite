@@ -33,17 +33,28 @@ const supporters = [
   {
     name: "Government of Canada",
     logo: "/images/sponsors/canada.png",
+    href: "https://www.canada.ca",
     wide: true,
   },
-  { name: "CMIM", logo: "/images/sponsors/cmim.png" },
-  { name: "City of Hamilton", logo: "/images/sponsors/hamilton.png" },
+  {
+    name: "CMIM",
+    logo: "/images/sponsors/cmim.png",
+    href: "https://www.multiculturalmuseums.com",
+  },
+  {
+    name: "City of Hamilton",
+    logo: "/images/sponsors/hamilton.png",
+    href: "https://www.hamilton.ca",
+  },
   {
     name: "Hamilton Community Foundation",
     logo: "/images/sponsors/hcf.png",
+    href: "https://www.hamiltoncommunityfoundation.ca",
   },
   {
     name: "Hamilton Youth Steel Orchestra",
     logo: "/images/sponsors/hyso.png",
+    href: "https://www.hyso.ca",
   },
   { name: "Patrick J McNally Foundation" },
   { name: "The Guenther Foundation" },
@@ -193,30 +204,7 @@ const GetInvolvedPage = () => {
           </SectionHeadingRow>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {supporters.map((supporter) => (
-              <div
-                key={supporter.name}
-                className={cn(
-                  "flex flex-col gap-4 rounded-2xl bg-white p-7",
-                  supporter.wide && "sm:col-span-2",
-                  !supporter.logo && "justify-center",
-                )}
-              >
-                <h3 className="text-royal-purple text-xl font-normal">
-                  {supporter.name}
-                </h3>
-                {supporter.logo && (
-                  <>
-                    <div className="h-px w-full bg-warm-stone" />
-                    <img
-                      src={supporter.logo}
-                      alt={`${supporter.name} logo`}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-[120px] w-full object-contain"
-                    />
-                  </>
-                )}
-              </div>
+              <SupporterCard key={supporter.name} {...supporter} />
             ))}
           </div>
         </div>
@@ -245,9 +233,63 @@ const GetInvolvedPage = () => {
         title="Not sure where to start?"
         text="Tell us a little about yourself and we'll point you to the right way to take part."
         buttonLabel="Get in touch"
-        to="/v2/contact"
+        to="/v2/contact?message=get-involved#contact"
       />
     </MainLayout>
+  );
+};
+
+// supporters with a website link out and lift on hover; the rest are plain cards
+const SupporterCard = ({ name, logo, href, wide }) => {
+  const className = cn(
+    "flex flex-col gap-4 rounded-2xl bg-white p-7",
+    wide && "sm:col-span-2",
+    !logo && "justify-center",
+  );
+
+  const content = (
+    <>
+      <h3 className="flex items-start justify-between gap-3 text-royal-purple text-xl font-normal">
+        {name}
+        {href && (
+          <FiArrowUpRight
+            size={20}
+            strokeWidth={1.75}
+            aria-hidden="true"
+            className="mt-1 shrink-0 opacity-50 transition group-hover:opacity-100 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+          />
+        )}
+      </h3>
+      {logo && (
+        <>
+          <div className="h-px w-full bg-warm-stone" />
+          <img
+            src={logo}
+            alt={`${name} logo`}
+            loading="lazy"
+            decoding="async"
+            className="h-[120px] w-full object-contain"
+          />
+        </>
+      )}
+    </>
+  );
+
+  if (!href) return <div className={className}>{content}</div>;
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${name} (opens in a new tab)`}
+      className={cn(
+        className,
+        "group ring-1 ring-transparent transition duration-200 hover:shadow-lg hover:ring-royal-purple/30 motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-purple",
+      )}
+    >
+      {content}
+    </a>
   );
 };
 

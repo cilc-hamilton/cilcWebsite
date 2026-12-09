@@ -17,6 +17,8 @@ const messageTemplate = {
     "Hi, I'm interested in volunteering with the CILC. Could you tell me more about the opportunities available and how to get started?",
   membership:
     "Hi, I'm interested in becoming a member of the CILC. Could you tell me more about membership and how to join?",
+  "get-involved":
+    "Hi, I'd like to get involved with the CILC but I'm not sure where to start. A little about me:\n\n",
 };
 
 const ways = [
