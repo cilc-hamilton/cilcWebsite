@@ -4,7 +4,7 @@ import LanguagePicker from "./LanguagePicker";
 import navLinks from "./navLinks";
 import { useEffect, useState } from "react";
 import { cn } from "cn";
-import { Link } from "react-router-dom";
+import { Link, NavLink as RouterNavLink } from "react-router-dom";
 import { FiArrowUpRight, FiGlobe, FiX } from "react-icons/fi";
 import languages from "../../data/v2/languages";
 import { loadGoogleTranslate, useLanguage } from "../../utils/googleTranslate";
@@ -115,11 +115,20 @@ const Navbar = () => {
   );
 };
 
+// the current page's link is bold and underlined
 const NavLink = ({ href, label }) => {
   return (
-    <Link to={href} className="text-royal-purple text-sm hover:opacity-80">
+    <RouterNavLink
+      to={href}
+      className={({ isActive }) =>
+        cn(
+          "text-royal-purple text-sm hover:opacity-80",
+          isActive && "font-medium underline underline-offset-6",
+        )
+      }
+    >
       {label}
-    </Link>
+    </RouterNavLink>
   );
 };
 

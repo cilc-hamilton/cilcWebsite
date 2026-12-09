@@ -1,5 +1,6 @@
 import ContentBoundary from "../../layouts/ContentBoundary";
 import {
+  FiArrowUp,
   FiArrowUpRight,
   FiFacebook,
   FiInstagram,
@@ -46,6 +47,13 @@ const footerLinks = [
   },
 ];
 
+// Scrolls back up (smoothly, via the scroll-behavior rule in index.css) and
+// moves keyboard focus to the top of the page
+const scrollToTop = () => {
+  document.getElementById("page-top")?.focus({ preventScroll: true });
+  window.scrollTo({ top: 0 });
+};
+
 const Footer = () => {
   return (
     <footer className="bg-royal-purple w-full text-warm-white">
@@ -53,8 +61,16 @@ const Footer = () => {
         {/* extra bottom padding on mobile clears the fixed bottom navigation */}
         <ContentBoundary
           mode="section"
-          className="flex flex-col gap-10 pt-12 pb-[104px] lg:pt-16 lg:pb-8"
+          className="flex flex-col gap-10 pt-8 pb-[104px] lg:pt-10 lg:pb-8"
         >
+          <div className="flex justify-end">
+            <button
+              onClick={scrollToTop}
+              className="flex items-center gap-2 rounded-full border border-warm-white/40 bg-transparent px-5 py-2.5 text-sm font-semibold text-warm-white cursor-pointer transition-colors hover:bg-warm-white hover:text-royal-purple"
+            >
+              Back to top <FiArrowUp size={16} strokeWidth={2.5} />
+            </button>
+          </div>
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-col gap-4 lg:max-w-[650px]">
               <span className="text-pale-lime text-xs uppercase">

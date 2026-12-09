@@ -3,7 +3,7 @@ import LanguagePicker from "./LanguagePicker";
 import navLinks from "./navLinks";
 import { useEffect, useState } from "react";
 import { cn } from "cn";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import {
   FiArrowUpRight,
   FiGlobe,
@@ -119,7 +119,9 @@ const MobileNavbar = () => {
             <button
               onClick={() => toggleDrawer("language")}
               aria-label={
-                drawer === "language" ? "Close language picker" : "Choose language"
+                drawer === "language"
+                  ? "Close language picker"
+                  : "Choose language"
               }
               aria-expanded={drawer === "language"}
               translate="no"
@@ -171,15 +173,27 @@ const MobileNavbar = () => {
             <div className="flex flex-col gap-4">
               <div className="flex flex-col">
                 {navLinks.map((link) => (
-                  <Link
+                  <NavLink
                     key={link.href}
                     to={link.href}
                     onClick={closeDrawer}
                     className="flex h-16 items-center justify-between border-b border-warm-stone font-lora text-[30px] text-royal-purple hover:opacity-80"
                   >
-                    {link.label}
-                    <FiArrowUpRight size={22} strokeWidth={1.75} />
-                  </Link>
+                    {({ isActive }) => (
+                      <>
+                        {/* the current page is bold and underlined */}
+                        <span
+                          className={cn(
+                            isActive &&
+                              "font-medium underline decoration-2 underline-offset-6",
+                          )}
+                        >
+                          {link.label}
+                        </span>
+                        <FiArrowUpRight size={22} strokeWidth={1.75} />
+                      </>
+                    )}
+                  </NavLink>
                 ))}
               </div>
               <div className="flex flex-col gap-3">

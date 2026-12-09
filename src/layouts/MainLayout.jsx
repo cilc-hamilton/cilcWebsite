@@ -14,6 +14,12 @@ const MainLayout = ({ children }) => {
 
   return (
     <div className="grid grid-rows-[auto_1fr_auto] min-h-screen w-screen">
+      {/* focus target for the footer's "Back to top" button */}
+      <div
+        id="page-top"
+        tabIndex={-1}
+        className="absolute top-0 outline-none"
+      />
       <Navbar />
       <ContentBoundary className="xl:border-x xl:border-gray-200 shadow-2xl">
         <div className="flex flex-col">{children}</div>
