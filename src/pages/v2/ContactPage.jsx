@@ -3,10 +3,21 @@ import Section from "../../layouts/Section";
 import Button from "../../components/v2/Button";
 import PageHero from "../../components/v2/PageHero";
 import DonationCard from "../../components/v2/DonationCard";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { donateLinks, email, phone, socials } from "../../data/v2/contact";
+
+const messageTemplate = {
+  "festivals-of-light":
+    "Hi, I'd like to book the Festivals of Light programme for my group.\n\nGroup or school name:\nNumber of children and ages:\nPreferred dates:\nFormat (60 or 90 minutes):",
+  "inquire-program":
+    "Hi, I'd like to learn more about the CILC's programmes. Could you tell me what's currently available and how to book a visit for my group?",
+  volunteer:
+    "Hi, I'm interested in volunteering with the CILC. Could you tell me more about the opportunities available and how to get started?",
+  membership:
+    "Hi, I'm interested in becoming a member of the CILC. Could you tell me more about membership and how to join?",
+};
 
 const ways = [
   {
@@ -14,21 +25,21 @@ const ways = [
     title: "Donate",
     text: "Your gift helps the CILC keep hands-on global learning programmes going for children.",
     linkLabel: "Donate now",
-    href: donateLinks.canadaHelps,
+    to: "/v2/get-involved",
   },
   {
     tag: "Volunteer",
     title: "Volunteer",
     text: "Share your time and skills at programmes and events, and behind the scenes.",
     linkLabel: "Volunteer with us",
-    to: "/get-involved",
+    to: "/v2/contact?message=volunteer#contact",
   },
   {
     tag: "Join",
     title: "Become a member",
     text: "Join the community that helps sustain the CILC all year round.",
     linkLabel: "Become a member",
-    href: donateLinks.canadaHelps,
+    to: "/v2/contact?message=membership#contact",
   },
 ];
 
@@ -43,7 +54,11 @@ const ContactPage = () => {
         Questions about our programmes, booking, volunteering or membership?
         Send us a message or reach out directly, and we'll be happy to help.
       </PageHero>
-      <Section className="bg-lavender-mist" contentBoundaryClassName="lg:py-18">
+      <Section
+        id="contact"
+        className="bg-lavender-mist lg:scroll-mt-22"
+        contentBoundaryClassName="lg:py-18"
+      >
         <div className="flex flex-col gap-10 lg:flex-row lg:gap-16">
           <div className="flex w-full lg:w-[400px] shrink-0 flex-col justify-between gap-10">
             <div className="flex flex-col gap-4">
@@ -126,7 +141,17 @@ const ContactPage = () => {
 const ContactForm = () => {
   const [name, setName] = useState("");
   const [senderEmail, setSenderEmail] = useState("");
-  const [message, setMessage] = useState("");
+  // ?message=<template key> prefills the message (see messageTemplate above)
+  const [searchParams] = useSearchParams();
+  const templateKey = searchParams.get("message");
+  const [message, setMessage] = useState(
+    () => messageTemplate[templateKey] ?? "",
+  );
+
+  // a new template link clicked while already on this page replaces the message
+  useEffect(() => {
+    if (messageTemplate[templateKey]) setMessage(messageTemplate[templateKey]);
+  }, [templateKey]);
 
   const key = import.meta.env.VITE_EMAIL_API_KEY;
 
@@ -139,6 +164,15 @@ const ContactForm = () => {
     >
       <input type="hidden" name="apikey" value={key} readOnly />
       <input type="hidden" name="redirect" value={window.location.href} />
+      {/* honeypot: hidden from people, bots that tick it get rejected by Web3Forms */}
+      <input
+        type="checkbox"
+        name="botcheck"
+        className="hidden"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
       <div className="flex flex-col gap-[22px] sm:flex-row sm:gap-5">
         <div className="flex flex-1 flex-col gap-2">
           <label
@@ -203,10 +237,7 @@ const ContactForm = () => {
           Send message <FiArrowRight size={18} strokeWidth={2} />
         </Button>
         <span className="text-forest-olive text-sm">
-          Or email us directly at{" "}
-          <a href={`mailto:${email}`} className="underline hover:opacity-80">
-            {email}
-          </a>
+          We&rsquo;ll get back to you as soon as we can.
         </span>
       </div>
     </form>

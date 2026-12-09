@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import ScrollToTop from "./components/v2/ScrollToTop";
 import Home from "./pages/index.jsx";
 import About from "./pages/about.jsx";
 import Contact from "./pages/contact.jsx";
@@ -27,6 +28,7 @@ function App() {
   return (
     <>
       <Router>
+        <ScrollToTop />
         <Routes>
           <Route exact path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

@@ -60,6 +60,12 @@ iframe.skiptranslate,
 body {
   top: 0 !important;
 }
+
+/* body is a flex container, so #root would otherwise shrink to its content;
+   filling it lets layouts use w-full (100vw includes the scrollbar and overflows) */
+#root {
+  width: 100%;
+}
 .goog-text-highlight {
   background: none !important;
   box-shadow: none !important;

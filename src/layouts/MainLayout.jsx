@@ -13,7 +13,7 @@ const MainLayout = ({ children }) => {
   }, []);
 
   return (
-    <div className="grid grid-rows-[auto_1fr_auto] min-h-screen w-screen">
+    <div className="grid grid-rows-[auto_1fr_auto] min-h-screen w-full">
       {/* focus target for the footer's "Back to top" button */}
       <div
         id="page-top"

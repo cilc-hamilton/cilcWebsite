@@ -68,7 +68,7 @@ const ProgrammesPage = () => {
               {currentProgramme.dates}
             </span>
             <div className="flex flex-col gap-3 sm:flex-row sm:gap-6">
-              <Link to="/contact">
+              <Link to="/v2/contact?message=festivals-of-light#contact">
                 <Button size="lg" className="w-full text-warm-white">
                   Book Now
                 </Button>
@@ -94,10 +94,10 @@ const ProgrammesPage = () => {
                 and other groups.
               </p>
               <Link
-                to="/contact"
+                to="/v2/contact?message=inquire-program#contact"
                 className="w-fit text-royal-purple text-[15px] font-semibold hover:opacity-80"
               >
-                Enquire about a programme{" "}
+                Inquire about a programme{" "}
                 <FiArrowUpRight
                   size={16}
                   strokeWidth={2}
@@ -194,9 +194,9 @@ const ProgrammesPage = () => {
       </Section>
       <CtaBanner
         title="Planning a visit for your group?"
-        text="Get in touch to enquire about a programme."
-        buttonLabel="Enquire about a programme"
-        to="/contact"
+        text="Get in touch to inquire about a programme."
+        buttonLabel="Inquire about a programme"
+        to="/v2/contact?message=inquire-program#contact"
       />
     </MainLayout>
   );

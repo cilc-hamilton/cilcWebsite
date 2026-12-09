@@ -8,7 +8,6 @@ import { useState } from "react";
 import { cn } from "cn";
 import { Link } from "react-router-dom";
 import { FiArrowUpRight, FiMinus, FiPlus } from "react-icons/fi";
-import { donateLinks } from "../../data/v2/contact";
 
 const involvementCards = [
   {
@@ -16,7 +15,7 @@ const involvementCards = [
     title: "Become a Volunteer",
     text: "Volunteers are at the heart of the CILC. It all began in 1970 as a volunteer project of UNICEF and is still supported by volunteers today.",
     buttonLabel: "Ask about volunteering",
-    to: "/contact",
+    to: "/v2/contact?message=volunteer#contact",
     color: "bg-pale-lime",
   },
   {
@@ -24,7 +23,7 @@ const involvementCards = [
     title: "Become a member",
     text: "Be part of the community supporting the CILC and its mission. Members help make our programmes possible.",
     buttonLabel: "Explore membership",
-    href: donateLinks.canadaHelps,
+    to: "/v2/contact?message=membership#contact",
     color: "bg-buttercream",
   },
 ];
@@ -246,7 +245,7 @@ const GetInvolvedPage = () => {
         title="Not sure where to start?"
         text="Tell us a little about yourself and we'll point you to the right way to take part."
         buttonLabel="Get in touch"
-        to="/contact"
+        to="/v2/contact"
       />
     </MainLayout>
   );

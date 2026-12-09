@@ -172,10 +172,11 @@ const MobileNavbar = () => {
           {drawerContent === "menu" ? (
             <div className="flex flex-col gap-4">
               <div className="flex flex-col">
-                {navLinks.map((link) => (
+                {[{ label: "Home", href: "/v2" }, ...navLinks].map((link) => (
                   <NavLink
                     key={link.href}
                     to={link.href}
+                    end
                     onClick={closeDrawer}
                     className="flex h-16 items-center justify-between border-b border-warm-stone font-lora text-[30px] text-royal-purple hover:opacity-80"
                   >
@@ -197,15 +198,9 @@ const MobileNavbar = () => {
                 ))}
               </div>
               <div className="flex flex-col gap-3">
-                <Link to="/v2/contact" onClick={closeDrawer}>
-                  <Button className="flex w-full min-h-[50px] items-center justify-center gap-4 rounded text-[15px] font-semibold">
-                    Enquire about a programme
-                    <FiArrowUpRight size={18} strokeWidth={2} />
-                  </Button>
-                </Link>
                 <Link to="/v2/get-involved" onClick={closeDrawer}>
                   <Button
-                    variant="outlinePurple"
+                    variant="primaryPurple"
                     className="flex w-full h-[50px] items-center justify-center gap-3 rounded text-[15px]"
                   >
                     <FiHeart size={18} strokeWidth={2} />

@@ -31,7 +31,7 @@ const HomePage = () => {
               fetchPriority="high"
               loading="eager"
               decoding="async"
-              className="w-full h-80 lg:h-130 object-cover"
+              className="w-full h-60 lg:h-130 object-cover"
             />
           </picture>
         </div>
@@ -76,7 +76,7 @@ const HomePage = () => {
               <div className="lg:min-h-[160px]">
                 <span
                   className={cn(
-                    "text-[24px] leading-8 lg:text-[46px] lg:leading-12 text-deep-teal font-lora hidden animate-fade-in",
+                    "text-[24px] leading-8 lg:text-[32px] lg:leading-10 text-deep-teal font-lora hidden animate-fade-in",
                     text == "vision" && "block",
                   )}
                 >
@@ -85,7 +85,7 @@ const HomePage = () => {
                 </span>
                 <span
                   className={cn(
-                    "text-[24px] leading-8 lg:text-[46px] lg:leading-12 text-deep-teal font-lora hidden animate-fade-in",
+                    "text-[24px] leading-8 lg:text-[32px] lg:leading-10 text-deep-teal font-lora hidden animate-fade-in",
                     text == "mission" && "block",
                   )}
                 >
@@ -130,7 +130,7 @@ const HomePage = () => {
                 <span className="text-warm-white text-sm">
                   60 and 90 minute formats
                 </span>
-                <Link to="/programmes" className="w-fit">
+                <Link to="/v2/contact?message=festivals-of-light#contact" className="w-fit">
                   <Button
                     variant="primaryLime"
                     className="flex gap-2 items-center w-fit"
@@ -139,15 +139,18 @@ const HomePage = () => {
                   </Button>
                 </Link>
               </div>
-              <img
-                src="/images/v2/programmes.jpg"
-                alt="artifacts spread across a table in a classroom"
-                className="rounded-xl w-full lg:w-[440px]"
-                width={440}
-                height={360}
-                loading="lazy"
-                decoding="async"
-              />
+              {/* zoomed in on the table, like the Figma crop */}
+              <div className="overflow-hidden rounded-xl w-full lg:w-[440px] shrink-0 aspect-[440/360]">
+                <img
+                  src="/images/v2/programmes.jpg"
+                  alt="artifacts spread across a table in a classroom"
+                  className="size-full object-cover scale-[1.35] origin-[60%_30%]"
+                  width={440}
+                  height={360}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </div>
           </div>
         </Section>
@@ -217,7 +220,7 @@ const HomePage = () => {
         </Section>
         <Section className="bg-buttercream">
           <div className="flex h-full gap-6 lg:gap-20 flex-col lg:flex-row">
-            <div className="flex flex-col gap-5 min-w-[420px]">
+            <div className="flex flex-col gap-5 lg:min-w-[420px]">
               <span className="text-royal-purple text-xs">
                 WITH CARE AND RESPECT
               </span>
