@@ -1,0 +1,348 @@
+import MainLayout from "../../layouts/MainLayout";
+import Section from "../../layouts/Section";
+import Button from "../../components/v2/Button";
+import PageHero from "../../components/v2/PageHero";
+import CtaBanner from "../../components/v2/CtaBanner";
+import DonationCard from "../../components/v2/DonationCard";
+import { useState } from "react";
+import { cn } from "cn";
+import { Link } from "react-router-dom";
+import { FiArrowUpRight, FiMinus, FiPlus } from "react-icons/fi";
+import { donateLinks } from "../../data/v2/contact";
+
+const involvementCards = [
+  {
+    label: "Volunteer",
+    title: "Become a Volunteer",
+    text: "Volunteers are at the heart of the CILC. It all began in 1970 as a volunteer project of UNICEF and is still supported by volunteers today.",
+    buttonLabel: "Ask about volunteering",
+    to: "/contact",
+    color: "bg-pale-lime",
+  },
+  {
+    label: "Membership",
+    title: "Become a member",
+    text: "Be part of the community supporting the CILC and its mission. Members help make our programmes possible.",
+    buttonLabel: "Explore membership",
+    href: donateLinks.canadaHelps,
+    color: "bg-buttercream",
+  },
+];
+
+// `wide` supporters span two columns on desktop
+const supporters = [
+  {
+    name: "Government of Canada",
+    logo: "/images/sponsors/canada.png",
+    wide: true,
+  },
+  { name: "CMIM", logo: "/images/sponsors/cmim.png" },
+  { name: "City of Hamilton", logo: "/images/sponsors/hamilton.png" },
+  {
+    name: "Hamilton Community Foundation",
+    logo: "/images/sponsors/hcf.png",
+  },
+  {
+    name: "Hamilton Youth Steel Orchestra",
+    logo: "/images/sponsors/hyso.png",
+  },
+  { name: "Patrick J McNally Foundation" },
+  { name: "The Guenther Foundation" },
+];
+
+const participantGroups = [
+  {
+    title: "Hamilton-Wentworth and Hamilton-Wentworth Catholic DSB",
+    unit: "schools",
+    names: [
+      "A.M. Cunningham Elementary School",
+      "Beverly Central Elementary School",
+      "Collegiate Avenue Elementary School",
+      "Cootes Paradise Elementary School",
+      "Dr. Edgar Davey Elementary School",
+      "Dundana Elementary School",
+      "Earl Kitchener Elementary School",
+      "École élémentaire Michaëlle Jean Elementary School",
+      "Gatestone Elementary School",
+      "Guy B. Brown Elementary School",
+      "Highview Elementary School",
+      "Hillcrest Elementary School",
+      "Holy Name of Jesus Catholic Elementary School",
+      "Huntington Park Elementary School",
+      "Janet Lee Elementary School",
+      "Lake Avenue Elementary School",
+      "Mary Hopkins Elementary School",
+      "Millgrove Elementary School",
+      "Norwood Park Elementary School",
+      "Queen Mary Elementary School",
+      "Queen Victoria Elementary School",
+      "Richard Beasley Elementary School",
+      "Spencer Valley Elementary School",
+      "St. Joachim Catholic Elementary School",
+      "St. Patrick Catholic Elementary School",
+      "Tapleytown Elementary School",
+      "Tiffany Hill Elementary School",
+      "Viscount Montgomery Elementary School",
+      "Westwood Elementary School",
+      "Yorkview Elementary School",
+    ],
+  },
+  {
+    title: "Halton and Halton Catholic DSB",
+    unit: "schools",
+    names: [
+      "Anne J. MacArthur Public School",
+      "Boyne Public School",
+      "Brookdale Public School",
+      "Bruce T. Lindley Public School",
+      "Charles R Beaudoin Public School",
+      "Glenview Public School",
+      "Kings Road Public School",
+      "P.L. Robertson Public School",
+      "Pine Grove Public School",
+      "St. Elizabeth Seton Catholic Elementary School",
+      "St. Peter Catholic Elementary School",
+    ],
+  },
+  {
+    title: "Other visitors",
+    unit: "groups",
+    names: [
+      "2nd Mount Albion Sparks Group - Girl Guides of Canada",
+      "2nd Mount Hope Brownies Unit - Girl Guides of Canada",
+      "65th Sparks, Brownies and Guides - Girl Guides of Canada",
+      "66th Hamilton Brownies - Girl Guides of Canada",
+      "6th Dundas Cubs Group - Scouts Canada",
+      "Beasley Community Centre (Wesley Urban Ministries)",
+      "Child Ventures Early Learning Academy",
+      "Clark Boulevard Public School (Peel DSB)",
+      "Colin MacDonald Community School",
+      "Dr. Edgar Davey After School Program (YMCA)",
+      "Immigrant Working Centre",
+      "Jamesville Children's Centre (Day Care)",
+      "Little Peoples Day Care",
+      "Lynwood-Charlton Centre",
+      "Paramount Family Centre (Day Care)",
+      "Queen Victoria Child Care (YMCA)",
+      "St. Peter's Day Care",
+      "Strathcona SAGE Program",
+      "Tapawingo Daycare",
+    ],
+  },
+];
+
+const GetInvolvedPage = () => {
+  return (
+    <MainLayout>
+      <PageHero label="Join us" title="Get involved">
+        Give, volunteer, become a member or stand with us as a supporter. There
+        is a way for everyone to help.
+      </PageHero>
+      <Section className="bg-lavender-mist" contentBoundaryClassName="lg:py-20">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-20">
+          <div className="flex flex-1 flex-col gap-5">
+            <span className="text-deep-teal text-xs font-semibold tracking-[1.4px] uppercase">
+              Donate
+            </span>
+            <h2 className="text-royal-purple text-[32px] leading-10 lg:text-[46px] lg:leading-[54px] text-left">
+              Help curious minds go further
+            </h2>
+            <p className="text-forest-olive text-base leading-[26px]">
+              The CILC is a not-for-profit organization, established in 1970.
+              Donations are one of the ways we keep our programmes running,
+              alongside memberships, grants, admissions and the time given by
+              volunteers.
+            </p>
+            <span className="text-deep-teal text-sm font-semibold">
+              Registered charity BN # 13042 1456 RR0001
+            </span>
+          </div>
+          <DonationCard
+            title="Make a donation"
+            className="w-full lg:w-[480px] shrink-0"
+          />
+        </div>
+      </Section>
+      <Section className="bg-white" contentBoundaryClassName="lg:py-18">
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-3">
+            <span className="text-deep-teal text-xs font-semibold tracking-[1.4px] uppercase">
+              Get involved
+            </span>
+            <h2 className="text-royal-purple text-[32px] leading-10 lg:text-[40px] lg:leading-12 text-left">
+              Join the CILC community
+            </h2>
+            <p className="text-forest-olive text-[17px] leading-[27px] lg:max-w-[760px]">
+              The CILC is supported by volunteers, memberships, donations,
+              grants and admissions. There are many ways to help carry this
+              work forward, and two of the best are to volunteer or become a
+              member.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {involvementCards.map((card) => (
+              <InvolvementCard key={card.label} {...card} />
+            ))}
+          </div>
+        </div>
+      </Section>
+      <Section className="bg-pale-sage" contentBoundaryClassName="lg:py-20">
+        <div className="flex flex-col gap-10">
+          <SectionHeadingRow label="With thanks" title="Our supporters">
+            The CILC would like to thank the following partners and sponsors
+            for their generous support.
+          </SectionHeadingRow>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {supporters.map((supporter) => (
+              <div
+                key={supporter.name}
+                className={cn(
+                  "flex flex-col gap-4 rounded-2xl bg-white p-7",
+                  supporter.wide && "sm:col-span-2",
+                  !supporter.logo && "justify-center",
+                )}
+              >
+                <h3 className="text-royal-purple text-xl font-normal">
+                  {supporter.name}
+                </h3>
+                {supporter.logo && (
+                  <>
+                    <div className="h-px w-full bg-warm-stone" />
+                    <img
+                      src={supporter.logo}
+                      alt={`${supporter.name} logo`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-[120px] w-full object-contain"
+                    />
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+      <Section className="bg-warm-white" contentBoundaryClassName="lg:py-20">
+        <div className="flex flex-col gap-10">
+          <SectionHeadingRow
+            label="Thank you to our visitors"
+            title="Past participants"
+          >
+            The CILC would also like to thank visitors from these schools,
+            groups and community organizations.
+          </SectionHeadingRow>
+          <div className="flex flex-col gap-4">
+            {participantGroups.map((group, i) => (
+              <ParticipantAccordion
+                key={group.title}
+                defaultOpen={i === 0}
+                {...group}
+              />
+            ))}
+          </div>
+        </div>
+      </Section>
+      <CtaBanner
+        title="Not sure where to start?"
+        text="Tell us a little about yourself and we'll point you to the right way to take part."
+        buttonLabel="Get in touch"
+        to="/contact"
+      />
+    </MainLayout>
+  );
+};
+
+const SectionHeadingRow = ({ label, title, children }) => {
+  return (
+    <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-20">
+      <div className="flex flex-col gap-3">
+        <span className="text-deep-teal text-xs font-semibold tracking-[1.4px] uppercase">
+          {label}
+        </span>
+        <h2 className="text-royal-purple text-[32px] leading-10 lg:text-[46px] lg:leading-12 text-left">
+          {title}
+        </h2>
+      </div>
+      <p className="text-forest-olive text-base leading-[26px] lg:max-w-[440px]">
+        {children}
+      </p>
+    </div>
+  );
+};
+
+const InvolvementCard = ({ label, title, text, buttonLabel, to, href, color }) => {
+  const button = (
+    <Button
+      size="lg"
+      className="flex w-full sm:w-fit items-center justify-center gap-2 text-warm-white"
+    >
+      {buttonLabel} <FiArrowUpRight size={18} strokeWidth={2} />
+    </Button>
+  );
+
+  return (
+    <div className={cn("flex flex-col gap-4 rounded-[20px] p-8 lg:p-10", color)}>
+      <span className="text-deep-teal text-xs font-semibold tracking-[1.4px] uppercase">
+        {label}
+      </span>
+      <h3 className="text-royal-purple text-[30px] lg:text-[36px] font-normal">
+        {title}
+      </h3>
+      <p className="text-forest-olive text-[17px] leading-[27px]">{text}</p>
+      <div className="mt-2">
+        {to ? (
+          <Link to={to}>{button}</Link>
+        ) : (
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {button}
+          </a>
+        )}
+      </div>
+    </div>
+  );
+};
+
+const ParticipantAccordion = ({ title, unit, names, defaultOpen = false }) => {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+
+  return (
+    <div className="overflow-hidden rounded-2xl border border-[#e6e0d3] bg-white">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+        className="flex w-full items-center gap-4 bg-transparent px-6 py-5 text-left cursor-pointer lg:gap-6 lg:px-8 lg:py-6"
+      >
+        <span className="flex-1 font-lora text-royal-purple text-xl lg:text-2xl">
+          {title}
+        </span>
+        <span className="hidden sm:block text-deep-teal text-sm font-semibold whitespace-nowrap">
+          {names.length} {unit}
+        </span>
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-royal-purple text-royal-purple">
+          {isOpen ? (
+            <FiMinus size={18} strokeWidth={2} />
+          ) : (
+            <FiPlus size={18} strokeWidth={2} />
+          )}
+        </span>
+      </button>
+      {isOpen && (
+        <div className="flex flex-col gap-6 px-6 pb-8 lg:px-8 animate-fade-in">
+          <div className="h-px w-full bg-[#e6e0d3]" />
+          <ul className="grid grid-cols-1 gap-x-7 sm:grid-cols-2 lg:grid-cols-3 list-none">
+            {names.map((name) => (
+              <li
+                key={name}
+                className="border-b border-[#e6e0d3] py-2.5 text-forest-olive text-[15px] leading-[22px]"
+              >
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default GetInvolvedPage;

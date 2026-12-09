@@ -41,6 +41,22 @@
   }
 }
 
+/* Google Translate: hide its toolbar, tooltips and hover highlight; the
+   v2 language picker drives it instead */
+iframe.skiptranslate,
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+
 /* custom scrollbars */
 @utility scrollbar-purple {
   scrollbar-width: thin;
@@ -144,8 +160,9 @@
     max-width: none !important;
   }
 
-  input,
-  textarea {
+  /* legacy form styles: v2 fields opt out with the .v2-field class */
+  input:not(.v2-field),
+  textarea:not(.v2-field) {
     border: 3px solid transparent !important;
   }
 
@@ -159,8 +176,8 @@
     cursor: pointer;
   }
 
-  input:focus,
-  textarea:focus {
+  input:not(.v2-field):focus,
+  textarea:not(.v2-field):focus {
     outline: none;
     border: 3px solid #57abc4 !important;
   }

@@ -18,6 +18,10 @@ import Videos from "./pages/videos.jsx";
 // V2 Pages
 import HomePage from "./pages/v2/HomePage.jsx";
 import AboutPage from "./pages/v2/AboutPage.jsx";
+import ProgrammesPage from "./pages/v2/ProgrammesPage.jsx";
+import ResourcesPage from "./pages/v2/ResourcesPage.jsx";
+import GetInvolvedPage from "./pages/v2/GetInvolvedPage.jsx";
+import ContactPage from "./pages/v2/ContactPage.jsx";
 
 function App() {
   return (
@@ -41,6 +45,10 @@ function App() {
           <Route path="/programmes" element={<Programmes />} />
           <Route path="/v2" element={<HomePage />} />
           <Route path="/v2/about" element={<AboutPage />} />
+          <Route path="/v2/programmes" element={<ProgrammesPage />} />
+          <Route path="/v2/resources" element={<ResourcesPage />} />
+          <Route path="/v2/get-involved" element={<GetInvolvedPage />} />
+          <Route path="/v2/contact" element={<ContactPage />} />
         </Routes>
       </Router>
     </>

@@ -107,17 +107,6 @@ const members = [
     ],
   },
   {
-    name: "Mellissa Adoma",
-    initials: "MA",
-    role: "Board member · Programme Committee",
-    joined: "Joined 2024",
-    color: "bg-[#fde8c8]",
-    bio: [
-      "Mellissa is a child and youth worker and a student at Sheridan College, pursuing a degree in social and community development. She is passionate about working with children and aspires to be a teacher, guidance counsellor and youth mentor. She hopes to impact the younger generation both academically and socially.",
-      "Mellissa joined CILC in 2024 when she did her internship with the organization. She assisted in creating the Water is Life traveling programme, member of the programme committee and hopes to be more active in educating young people about the importance of diversity.",
-    ],
-  },
-  {
     name: "Simran Chugh",
     image: "/images/v2/team/simran_chugh.jpg",
     role: "Board member",
@@ -157,7 +146,7 @@ const members = [
     joined: "Volunteer since 2023",
     color: "bg-[#b3e5fc]",
     bio: [
-      "Andre has lived in four different countries across three continents, and is now currently pursuing a master's degree in Public Administration at Dalhousie University. From that point, Andre hopes to work in government or at an NGO where he can bring intersectional, inclusive perspectives when workshopping policies.",
+      "Andre has lived in four different countries across three continents, and has recently completed a master\u2019s degree in Public Administration at Dalhousie University. He intends to bring an intersectional, inclusive perspectives when workshopping public policies in his work.",
       "Andre has been at the CILC since 2023 and is honoured to volunteer with such compassionate, motivated, hard-working people and to learn about their perspectives.",
       "“Not everything that is faced can be changed, but nothing can be changed until it is faced.” ― James Baldwin",
     ],
@@ -174,25 +163,13 @@ const members = [
     ],
   },
   {
-    name: "Jason Townsend",
-    image: "/images/v2/team/jason_townsend.jpg",
-    role: "Treasurer",
-    joined: "Volunteer 2019 · Board 2023",
-    color: "bg-[#d7ccc8]",
-    bio: [
-      "Jason first volunteered with the CILC in 2019, and was elected to the organization's Board of Directors in 2023. He currently serves as Treasurer and is a member of the Finance Committee and Fundraising Committee. He previously served on the Strategy & Visioning Committee in 2020.",
-      "Jason works in investment banking at BMO, and holds a Bachelor of Commerce from McMaster University. He is passionate about the empowerment of children and senior citizens.",
-    ],
-  },
-  {
     name: "Riya Trivedi",
     initials: "RT",
     role: "Board member",
     joined: "Committees August 2023 · Board August 2024",
     color: "bg-[#e1bee7]",
     bio: [
-      "Riya joined the CILC By-Laws and Policy Committee and Strategy Planning and Vision Committee in August 2023 and later joined the Board of Directors in August 2024. She is passionate about community engagement, promoting equity and diversity, and loves to work with children!",
-      "Outside of her role with the CILC, she is a third-year medical student at McMaster University and eager to train as a Family Physician.",
+      "Riya joined the CILC By-Laws and Policy Committee and Strategy Planning and Vision Committee in August 2023 and later joined the Board of Directors in August 2024. She is passionate about community engagement, promoting equity and diversity, and loves to work with children! Outside of her role with the CILC, she is a second year family medicine resident.",
     ],
   },
 ];
