@@ -276,8 +276,6 @@ const ResourcesPage = () => {
 const BookCard = ({ title, author, series, summary, image, color }) => {
   return (
     <div className="flex flex-col gap-3.5 rounded-xl bg-warm-white p-6 animate-fade-in">
-      <h4 className="text-royal-purple text-xl leading-[26px]">{title}</h4>
-      <span className="text-deep-teal text-sm">{author}</span>
       <div
         className={cn(
           "flex h-[200px] w-full items-center justify-center rounded-lg p-3",
@@ -290,13 +288,18 @@ const BookCard = ({ title, author, series, summary, image, color }) => {
             alt={`Book cover of ${title} by ${author}`}
             loading="lazy"
             decoding="async"
-            className="h-full w-auto object-contain shadow-md"
+            className="v2-img max-h-full max-w-full rounded-sm shadow-md"
           />
         )}
       </div>
-      {series && (
-        <span className="text-forest-olive text-xs italic">{series}</span>
-      )}
+      <div className="flex flex-col gap-1.5">
+        <h4 className="text-royal-purple text-xl leading-[26px]">{title}</h4>
+        <span className="text-deep-teal text-sm">{author}</span>
+        {series && (
+          <span className="text-forest-olive text-xs italic">{series}</span>
+        )}
+      </div>
+      <div className="h-px w-full bg-royal-purple/15" />
       <p className="text-forest-olive text-sm leading-[21px]">{summary}</p>
     </div>
   );

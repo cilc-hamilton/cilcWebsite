@@ -10,7 +10,7 @@ import { socials } from "../../data/v2/contact";
 const currentProgramme = {
   title: "Festivals of Light",
   dates: "October 15, 2026–January 28, 2027",
-  flyerImage: "/flyer/2026-festivals-of-light.png",
+  flyerImage: "/images/v2/programmes/2026-festivals-of-light.jpg",
   flyerPdf: "/flyer/2026-festivals-of-light.pdf",
 };
 
@@ -19,21 +19,21 @@ const previousProgrammes = [
     tag: "Travelling programme",
     title: "Water is Life",
     text: "A travelling programme created with help from our 2024 interns.",
-    image: "/flyer/The Wonders Of Water 2025 Updated.png",
+    image: "/images/v2/programmes/wonders-of-water-2025-thumb.jpg",
     flyer: "/flyer/The Wonders Of Water 2025 Updated.pdf",
   },
   {
     tag: "Travelling programme",
     title: "Festivals of Light 2025",
     text: "Light, gift-giving and gatherings of family and friends, celebrated through crafts and activities.",
-    image: "/flyer/2025_Final FOL Flyer.png",
+    image: "/images/v2/programmes/festivals-of-light-2025-thumb.jpg",
     flyer: "/flyer/2025_Final FOL Flyer.pdf",
   },
   {
     tag: "Travelling programme",
     title: "Festivals of Light 2024",
     text: "Light, gift-giving and gatherings of family and friends, celebrated through crafts and activities.",
-    image: "/flyer/2024FOLFlyer-Final_Pg1.jpg",
+    image: "/images/v2/programmes/festivals-of-light-2024-thumb.jpg",
     flyer: "/flyer/2024FOLFlyer-Final.pdf",
   },
 ];

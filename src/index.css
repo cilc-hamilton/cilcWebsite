@@ -170,7 +170,8 @@ body {
     filter: brightness(110%);
   }
 
-  img {
+  /* legacy image style: v2 images opt out with the .v2-img class */
+  img:not(.v2-img) {
     max-width: none !important;
   }
 
