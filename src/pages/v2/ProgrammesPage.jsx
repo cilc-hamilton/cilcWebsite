@@ -1,4 +1,5 @@
 import MainLayout from "../../layouts/MainLayout";
+import PageMeta from "../../components/v2/PageMeta";
 import Section from "../../layouts/Section";
 import Button from "../../components/v2/Button";
 import PageHero from "../../components/v2/PageHero";
@@ -6,6 +7,14 @@ import CtaBanner from "../../components/v2/CtaBanner";
 import { Link } from "react-router-dom";
 import { FiArrowDown, FiArrowUpRight } from "react-icons/fi";
 import { socials } from "../../data/v2/contact";
+
+// share image for this page (see PageMeta)
+const programmesImage = {
+  url: "https://www.cilc.ca/images/v2/programmes.jpg",
+  width: 880,
+  height: 660,
+  alt: "Cultural artefacts spread across a table in a classroom",
+};
 
 const currentProgramme = {
   title: "Festivals of Light",
@@ -41,6 +50,11 @@ const previousProgrammes = [
 const ProgrammesPage = () => {
   return (
     <MainLayout>
+      <PageMeta
+        title="Programmes"
+        description="Explore the CILC's current and past programmes: hands-on, artefact-based cultural learning for school classes and groups in Hamilton, Ontario."
+        image={programmesImage}
+      />
       <PageHero label="Explore our programmes" title="Our programmes">
         Discover what's on this season. Explore our current programme and get
         in touch to plan a visit for your group.

@@ -1,4 +1,5 @@
 import MainLayout from "../../layouts/MainLayout";
+import PageMeta from "../../components/v2/PageMeta";
 import Section from "../../layouts/Section";
 import Button from "../../components/v2/Button";
 import PageHero from "../../components/v2/PageHero";
@@ -144,6 +145,10 @@ const participantGroups = [
 const GetInvolvedPage = () => {
   return (
     <MainLayout>
+      <PageMeta
+        title="Get involved"
+        description="Donate, volunteer or become a member of the Children's International Learning Centre, and meet the supporters who make our programmes possible."
+      />
       <PageHero label="Join us" title="Get involved">
         Give, volunteer, become a member or stand with us as a supporter. There
         is a way for everyone to help.

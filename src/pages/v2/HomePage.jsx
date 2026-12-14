@@ -1,4 +1,5 @@
 import MainLayout from "../../layouts/MainLayout";
+import PageMeta from "../../components/v2/PageMeta";
 import Section from "../../layouts/Section";
 import Button from "../../components/v2/Button";
 import YoutubeEmbed from "../../components/v2/YoutubeEmbed";
@@ -15,6 +16,9 @@ const HomePage = () => {
 
   return (
     <MainLayout>
+      <PageMeta
+        description="The Children's International Learning Centre (CILC) is a Hamilton charity helping children explore the world's cultures through hands-on programmes."
+      />
       <div>
         <div className="shadow-2xl">
           <picture>

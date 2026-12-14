@@ -1,4 +1,5 @@
 import MainLayout from "../../layouts/MainLayout";
+import PageMeta from "../../components/v2/PageMeta";
 import Section from "../../layouts/Section";
 import { useState } from "react";
 import { cn } from "cn";
@@ -87,6 +88,7 @@ const members = [
     name: "Eleanor Chithalen",
     initials: "EC",
     role: "Consultant",
+    image: "/images/v2/team/eleanor_chithalen.jpg",
     joined: "Involved since 1970",
     color: "bg-lavender-mist",
     bio: [
@@ -96,14 +98,25 @@ const members = [
     ],
   },
   {
+    name: "Karen Jose",
+    initials: "KJ",
+    image: "/images/v2/team/karen_jose.jpg",
+    role: "Board member",
+    joined: "Involved since 1998",
+    color: "bg-[#ffe0b2]",
+    bio: [
+      "Karen joined the Board of Directors in 1998 and was an active Board Member until 2017. During those years she held many different positions: member at large, vice-president, president, treasurer and chair of the Maintenance Committee.  She continued to be the CILC volunteer bookkeeper and Chair of the Finance Committee and became a Board Member again in December 2025 as the Treasurer.",
+    ],
+  },
+  {
     name: "Gracia Abboud",
     image: "/images/v2/team/gracia_abboud.jpg",
     role: "Board member · Co-chair, Volunteer Committee",
     joined: "Joined October 2018",
     color: "bg-[#c8e6c9]",
     bio: [
-      "Gracia has been an active member of the CILC since October of 2018 when she first moved to Hamilton. At the CILC, Gracia has engaged within various roles from display designer, to programme facilitator, to currently co-chair of the Volunteer Committee.",
-      "Besides her role at the CILC, Gracia is a recent graduate from the Masters of Global Health at McMaster University.",
+      "Gracia has been an active member of the CILC since October of 2018 when she first moved to Hamilton. At the CILC, Gracia has engaged within various roles from display designer, to programme facilitator, a co-chair of the Volunteer Committee and currently a member of the board.",
+      "Besides her role at the CILC, Gracia is a Research Coordinator at McMaster University and a Public Health Specialist with the Canadian Red Cross.",
     ],
   },
   {
@@ -166,6 +179,7 @@ const members = [
     name: "Riya Trivedi",
     initials: "RT",
     role: "Board member",
+    image: "/images/v2/team/riya_trivedi.jpg",
     joined: "Committees August 2023 · Board August 2024",
     color: "bg-[#e1bee7]",
     bio: [
@@ -188,6 +202,10 @@ const AboutPage = () => {
 
   return (
     <MainLayout>
+      <PageMeta
+        title="About"
+        description="Founded in 1970 as a UNICEF volunteer project, the CILC has spent over 50 years helping Hamilton children discover the world's cultures. Meet our team."
+      />
       <section className="bg-lavender-mist flex flex-col lg:flex-row">
         <img
           src="/images/v2/team/sheila_davies.jpg"

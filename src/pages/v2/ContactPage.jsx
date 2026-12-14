@@ -1,4 +1,5 @@
 import MainLayout from "../../layouts/MainLayout";
+import PageMeta from "../../components/v2/PageMeta";
 import Section from "../../layouts/Section";
 import Button from "../../components/v2/Button";
 import PageHero from "../../components/v2/PageHero";
@@ -52,6 +53,10 @@ const fieldStyle =
 const ContactPage = () => {
   return (
     <MainLayout>
+      <PageMeta
+        title="Contact"
+        description="Contact the Children's International Learning Centre in Hamilton to book a programme or ask about volunteering, membership or donations."
+      />
       <PageHero label="We'd love to hear from you" title="Get in touch.">
         Questions about our programmes, booking, volunteering or membership?
         Send us a message or reach out directly, and we'll be happy to help.

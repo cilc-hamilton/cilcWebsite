@@ -1,4 +1,5 @@
 import MainLayout from "../../layouts/MainLayout";
+import PageMeta from "../../components/v2/PageMeta";
 import Section from "../../layouts/Section";
 import Button from "../../components/v2/Button";
 import PageHero from "../../components/v2/PageHero";
@@ -104,6 +105,10 @@ const ResourcesPage = () => {
 
   return (
     <MainLayout>
+      <PageMeta
+        title="Resources"
+        description="Book recommendations by age, past newsletters and videos from the Children's International Learning Centre to help children explore our diverse world."
+      />
       <PageHero
         label="Resources"
         title="Resources to explore our diverse world"
