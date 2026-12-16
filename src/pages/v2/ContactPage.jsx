@@ -7,7 +7,7 @@ import DonationCard from "../../components/v2/DonationCard";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
-import { donateLinks, email, phone, socials } from "../../data/v2/contact";
+import { email, phone, socials } from "../../data/v2/contact";
 
 const messageTemplate = {
   "festivals-of-light":
