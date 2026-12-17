@@ -135,7 +135,7 @@ const ResourcesPage = () => {
               <span className="font-lora text-royal-purple text-[28px] leading-9">
                 {category.title}
               </span>
-              <p className="text-forest-olive text-[15px] leading-[23px]">
+              <p className="text-forest-olive text-sm lg:text-base">
                 {category.text}
               </p>
               <span className="flex items-center gap-1 text-royal-purple text-sm font-semibold group-hover:opacity-80">

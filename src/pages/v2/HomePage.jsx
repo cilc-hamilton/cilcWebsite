@@ -48,8 +48,8 @@ const HomePage = () => {
               <h1 className="text-royal-purple text-[32px] leading-10 lg:text-[46px] lg:leading-12">
                 Understanding the world begins with curiosity.
               </h1>
-              <p className="text-forest-olive text-base">
-                CILC is a Hamilton-based, not-for-profit charitable
+              <p className="text-forest-olive text-sm lg:text-base">
+                CILC is a Hamilton-based, non-profit charitable
                 organization. We promote respect for diversity and awareness of
                 our world community through guided discovery and interactive
                 artistic programmes.
@@ -109,7 +109,7 @@ const HomePage = () => {
             <h2 className="text-royal-purple text-[32px] leading-10 lg:text-[46px] lg:leading-12 text-left">
               Current programme
             </h2>
-            <p className="text-forest-olive text-base">
+            <p className="text-forest-olive text-sm lg:text-base">
               Discover what's on this season. Explore our current programme and
               get in touch to plan a visit for your group.
             </p>
@@ -126,7 +126,7 @@ const HomePage = () => {
                     October 15, 2026–January 28, 2027
                   </span>
                 </div>
-                <p className="text-base text-warm-white">
+                <p className="text-warm-white text-sm lg:text-base">
                   Discover how light, gift-giving and gatherings of family and
                   friends bring people together. Explore these connections
                   through related crafts and activities.
@@ -185,7 +185,7 @@ const HomePage = () => {
                   <h3 className="text-royal-purple text-2xl font-normal">
                     Discover with curiosity
                   </h3>
-                  <p className="text-forest-olive text-base leading-6">
+                  <p className="text-forest-olive text-sm lg:text-base">
                     Guided discovery invites children to ask questions and
                     explore the world beyond their own experience.
                   </p>
@@ -199,7 +199,7 @@ const HomePage = () => {
                   <h3 className="text-royal-purple text-2xl font-normal">
                     Create with your hands
                   </h3>
-                  <p className="text-forest-olive text-base leading-6">
+                  <p className="text-forest-olive text-sm lg:text-base">
                     Interactive artistic activities make room for imagination,
                     participation and new ways of understanding.
                   </p>
@@ -213,7 +213,7 @@ const HomePage = () => {
                   <h3 className="text-royal-purple text-2xl font-normal">
                     Connect with one another
                   </h3>
-                  <p className="text-forest-olive text-base leading-6">
+                  <p className="text-forest-olive text-sm lg:text-base">
                     Explore diversity with care, noticing both the differences
                     and the connections in our world community.
                   </p>
@@ -233,12 +233,12 @@ const HomePage = () => {
               </h2>
             </div>
             <div className="flex flex-col gap-5">
-              <p className="text-forest-olive text-base">
+              <p className="text-forest-olive text-sm lg:text-base">
                 The City of Hamilton and CILC are on the traditional territory
                 of the Erie, Neutral, Huron-Wendat, Haudenosaunee and
                 Mississauga Nations.
               </p>
-              <p className="text-forest-olive text-base">
+              <p className="text-forest-olive text-sm lg:text-base">
                 This land is covered by the Dish with One Spoon Wampum Belt, an
                 agreement between the Haudenosaunee and Anishinaabek to share
                 and care for the resources around the Great Lakes. It is also

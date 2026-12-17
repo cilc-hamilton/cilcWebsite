@@ -12,7 +12,7 @@ const CtaBanner = ({ title, text, buttonLabel, to }) => {
           <h2 className="text-royal-purple text-[28px] leading-9 lg:text-[34px] lg:leading-11 text-left">
             {title}
           </h2>
-          <p className="text-forest-olive text-base">{text}</p>
+          <p className="text-forest-olive text-sm lg:text-base">{text}</p>
         </div>
         <Link to={to} className="w-full lg:w-fit shrink-0">
           <Button

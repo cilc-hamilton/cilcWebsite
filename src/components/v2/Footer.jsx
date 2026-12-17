@@ -92,7 +92,7 @@ const Footer = () => {
               <h2 className="text-warm-white text-[28px] lg:text-[32px] leading-[1.16] tracking-[-0.6px] text-left">
                 Be part of a world of care.
               </h2>
-              <p className="text-warm-white/85 text-[15px] leading-[1.55]">
+              <p className="text-warm-white/85 text-sm lg:text-base">
                 Together, we can help children grow up curious, caring and
                 connected to the wider world.
               </p>

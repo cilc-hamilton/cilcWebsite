@@ -25,7 +25,7 @@ const PageHero = ({ label, title, children, stacked = false, className }) => {
         </div>
         <p
           className={cn(
-            "text-forest-olive text-base leading-[26px]",
+            "text-forest-olive text-sm lg:text-base",
             stacked ? "lg:max-w-[640px]" : "lg:max-w-[440px]",
           )}
         >

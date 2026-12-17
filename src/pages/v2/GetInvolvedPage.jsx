@@ -162,8 +162,8 @@ const GetInvolvedPage = () => {
             <h2 className="text-royal-purple text-[32px] leading-10 lg:text-[46px] lg:leading-[54px] text-left">
               Help curious minds go further
             </h2>
-            <p className="text-forest-olive text-base leading-[26px]">
-              The CILC is a not-for-profit organization, established in 1970.
+            <p className="text-forest-olive text-sm lg:text-base">
+              The CILC is a non-profit organization, established in 1970.
               Donations are one of the ways we keep our programmes running,
               alongside memberships, grants, admissions and the time given by
               volunteers.
@@ -187,7 +187,7 @@ const GetInvolvedPage = () => {
             <h2 className="text-royal-purple text-[32px] leading-10 lg:text-[40px] lg:leading-12 text-left">
               Join the CILC community
             </h2>
-            <p className="text-forest-olive text-[17px] leading-[27px] lg:max-w-[760px]">
+            <p className="text-forest-olive lg:max-w-[760px] text-sm lg:text-base">
               The CILC is supported by volunteers, memberships, donations,
               grants and admissions. There are many ways to help carry this
               work forward, and two of the best are to volunteer or become a
@@ -309,7 +309,7 @@ const SectionHeadingRow = ({ label, title, children }) => {
           {title}
         </h2>
       </div>
-      <p className="text-forest-olive text-base leading-[26px] lg:max-w-[440px]">
+      <p className="text-forest-olive lg:max-w-[440px] text-sm lg:text-base">
         {children}
       </p>
     </div>
@@ -334,7 +334,7 @@ const InvolvementCard = ({ label, title, text, buttonLabel, to, href, color }) =
       <h3 className="text-royal-purple text-[30px] lg:text-[36px] font-normal">
         {title}
       </h3>
-      <p className="text-forest-olive text-[17px] leading-[27px]">{text}</p>
+      <p className="text-forest-olive text-sm lg:text-base">{text}</p>
       <div className="mt-2">
         {to ? (
           <Link to={to}>{button}</Link>

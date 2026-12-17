@@ -24,7 +24,7 @@ const timeline = [
   {
     year: "1990",
     title: "A suite of our own",
-    text: "A free-standing not-for-profit with its own Board of Directors, we were working from our own suite at 100 James St. S.",
+    text: "A free-standing non-profit with its own Board of Directors, we were working from our own suite at 100 James St. S.",
   },
   {
     year: "2001–2020",
@@ -219,20 +219,20 @@ const AboutPage = () => {
           <h1 className="text-royal-purple text-[32px] leading-10 lg:text-[46px] lg:leading-12 text-left">
             Founded in 1970
           </h1>
-          <p className="text-forest-olive text-base">
-            The late Sheila Davies founded CILC in October 1970, with the
-            enthusiastic support of her husband, Dr. Doug Davies, to celebrate
-            the United Nations' 25th anniversary. She believed that
-            understanding people around the world could help children develop
-            empathy.
+          <p className="text-forest-olive text-sm lg:text-base">
+            The late Sheila Davies founded the Children&rsquo;s International
+            Learning Centre (CILC) in October 1970, with the enthusiastic
+            support of her husband, Dr. Doug Davies, to celebrate the United
+            Nations' 25th anniversary. She believed that understanding people
+            around the world could help children develop empathy.
           </p>
-          <p className="text-forest-olive text-base">
+          <p className="text-forest-olive text-sm lg:text-base">
             Sheila gathered dolls, clothes, artwork, batiks, shoes and household
             objects from over 100 countries. These objects offered children a
             way to discover people's lives, celebrate differences and recognise
             what we share.
           </p>
-          <p className="text-forest-olive text-sm">
+          <p className="text-forest-olive text-sm lg:text-base">
             Doug died in 2008 and Sheila in 2017. Their commitment to a more
             caring world remains part of CILC's story.
           </p>
@@ -250,7 +250,7 @@ const AboutPage = () => {
             <h2 className="text-royal-purple text-[32px] leading-10 lg:text-[46px] lg:leading-12 text-left">
               Always growing. Always connecting.
             </h2>
-            <p className="text-forest-olive text-base">
+            <p className="text-forest-olive text-sm lg:text-base">
               From a single room and a few borrowed displays to artefacts from
               over 92 countries, a look at how the CILC has grown.
             </p>
@@ -373,7 +373,7 @@ const AboutPage = () => {
             <h2 className="text-royal-purple text-[32px] leading-10 lg:text-[46px] lg:leading-12 text-left">
               Our Team
             </h2>
-            <p className="text-forest-olive text-base">
+            <p className="text-forest-olive text-sm lg:text-base">
               Every member of our team contributes unique experiences and a
               shared commitment to making a difference.
             </p>
@@ -400,7 +400,7 @@ const TimelineEntry = ({ year, title, text, className }) => {
         <h3 className="text-royal-purple text-xl lg:text-[26px] font-normal">
           {title}
         </h3>
-        <p className="text-forest-olive text-sm lg:text-base leading-6 lg:leading-[25px]">
+        <p className="text-forest-olive text-sm lg:text-base">
           {text}
         </p>
       </div>

@@ -23,7 +23,7 @@ export const organization = {
     height: 201,
   },
   description:
-    "A Hamilton-based, not-for-profit charitable organization promoting respect for diversity and awareness of our world community through guided discovery and interactive artistic programmes.",
+    "A Hamilton-based, non-profit charitable organization promoting respect for diversity and awareness of our world community through guided discovery and interactive artistic programmes.",
   foundingDate: "1970",
   email,
   telephone: phone.href.replace("tel:", ""),

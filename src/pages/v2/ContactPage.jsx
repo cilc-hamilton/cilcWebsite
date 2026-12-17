@@ -68,7 +68,9 @@ const ContactPage = () => {
       >
         {/* mobile: intro, form, donation card; desktop: intro and donation card
             in the left column, form on the right */}
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[400px_1fr] lg:gap-x-16">
+        {/* 480px from xl keeps the intro sentence on one line; narrower desktops
+            keep 400px so the form doesn't get cramped */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[400px_1fr] lg:gap-x-16 xl:grid-cols-[480px_1fr]">
           <div className="flex flex-col gap-4">
             <span className="text-deep-teal text-xs font-semibold tracking-[1.4px] uppercase">
               Send a message
@@ -76,7 +78,7 @@ const ContactPage = () => {
             <h2 className="text-royal-purple text-[32px] leading-10 lg:text-[36px] lg:leading-11 text-left">
               Tell us how we can help
             </h2>
-            <p className="text-forest-olive text-base leading-[25px]">
+            <p className="text-forest-olive text-sm lg:text-base">
               Share a few details and our team will get back to you by email.
             </p>
           </div>
@@ -274,7 +276,7 @@ const WayCard = ({ tag, title, text, linkLabel, to, href }) => {
           {tag}
         </span>
         <h3 className="text-royal-purple text-[26px] font-normal">{title}</h3>
-        <p className="text-forest-olive text-[15px] leading-[23px]">{text}</p>
+        <p className="text-forest-olive text-sm lg:text-base">{text}</p>
       </div>
       {to ? (
         <Link to={to} className={linkStyle}>
@@ -304,7 +306,7 @@ const ContactCard = ({ label, value, text, children }) => {
         <span className="font-lora text-royal-purple text-[22px] lg:text-[26px] break-all">
           {value}
         </span>
-        <p className="text-forest-olive text-[15px] leading-[23px]">{text}</p>
+        <p className="text-forest-olive text-sm lg:text-base">{text}</p>
       </div>
       <div className="flex flex-wrap gap-2.5">{children}</div>
     </div>

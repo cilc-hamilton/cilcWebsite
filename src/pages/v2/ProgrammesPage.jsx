@@ -101,7 +101,7 @@ const ProgrammesPage = () => {
               <h3 className="text-royal-purple text-[26px] lg:text-[30px] font-normal">
                 How programmes work
               </h3>
-              <p className="text-forest-olive text-base leading-[26px]">
+              <p className="text-forest-olive text-sm lg:text-base">
                 Our programmes use artefacts, everyday objects and interactive
                 artistic activities to help children explore cultures and find
                 connections among them. They can be booked for school classes
@@ -156,7 +156,7 @@ const ProgrammesPage = () => {
               <h3 className="text-royal-purple text-[26px] font-normal">
                 Social Media
               </h3>
-              <p className="text-forest-olive text-[15px]">
+              <p className="text-forest-olive text-sm lg:text-base">
                 Follow CILC for programme updates, behind-the-scenes moments
                 and flyer releases.
               </p>
@@ -239,7 +239,7 @@ const PreviousProgramme = ({ tag, title, text, image, flyer }) => {
           {tag}
         </span>
         <h3 className="text-royal-purple text-[26px] font-normal">{title}</h3>
-        <p className="text-forest-olive text-[15px] leading-[23px]">{text}</p>
+        <p className="text-forest-olive text-sm lg:text-base">{text}</p>
       </div>
       {flyer && (
         <a href={flyer} download className="shrink-0">
