@@ -13,7 +13,7 @@ const programmesImage = {
   url: "https://www.cilc.ca/images/v2/programmes.jpg",
   width: 880,
   height: 660,
-  alt: "Cultural artefacts spread across a table in a classroom",
+  alt: "Cultural artifacts spread across a table in a classroom",
 };
 
 const currentProgramme = {
@@ -52,7 +52,7 @@ const ProgrammesPage = () => {
     <MainLayout>
       <PageMeta
         title="Programmes"
-        description="Explore the CILC's current and past programmes: hands-on, artefact-based cultural learning for school classes and groups in Hamilton, Ontario."
+        description="Explore the CILC's current and past programmes: hands-on, artifact-based cultural learning for school classes and groups in Hamilton, Ontario."
         image={programmesImage}
       />
       <PageHero label="Explore our programmes" title="Our programmes">
@@ -102,7 +102,7 @@ const ProgrammesPage = () => {
                 How programmes work
               </h3>
               <p className="text-forest-olive text-sm lg:text-base">
-                Our programmes use artefacts, everyday objects and interactive
+                Our programmes use artifacts, everyday objects and interactive
                 artistic activities to help children explore cultures and find
                 connections among them. They can be booked for school classes
                 and other groups.

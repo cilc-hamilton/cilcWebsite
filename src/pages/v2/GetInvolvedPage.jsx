@@ -10,6 +10,14 @@ import { cn } from "cn";
 import { Link } from "react-router-dom";
 import { FiArrowUpRight, FiMinus, FiPlus } from "react-icons/fi";
 
+// share image for this page (see PageMeta)
+const shareImage = {
+  url: "https://www.cilc.ca/images/v2/join.jpg",
+  width: 1800,
+  height: 1350,
+  alt: "A CILC volunteer pointing to a place on a globe with children at an outdoor event",
+};
+
 const involvementCards = [
   {
     label: "Volunteer",
@@ -148,6 +156,7 @@ const GetInvolvedPage = () => {
       <PageMeta
         title="Get involved"
         description="Donate, volunteer or become a member of the Children's International Learning Centre, and meet the supporters who make our programmes possible."
+        image={shareImage}
       />
       <PageHero label="Join us" title="Get involved">
         Give, volunteer, become a member or stand with us as a supporter. There

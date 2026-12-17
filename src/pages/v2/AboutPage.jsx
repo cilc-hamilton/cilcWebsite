@@ -251,7 +251,7 @@ const AboutPage = () => {
               Always growing. Always connecting.
             </h2>
             <p className="text-forest-olive text-sm lg:text-base">
-              From a single room and a few borrowed displays to artefacts from
+              From a single room and a few borrowed displays to artifacts from
               over 92 countries, a look at how the CILC has grown.
             </p>
           </div>

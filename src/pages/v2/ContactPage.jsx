@@ -9,6 +9,14 @@ import { Link, useSearchParams } from "react-router-dom";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { email, phone, socials } from "../../data/v2/contact";
 
+// share image for this page (see PageMeta)
+const shareImage = {
+  url: "https://www.cilc.ca/images/v2/hands-seedling.jpg",
+  width: 900,
+  height: 1350,
+  alt: "A circle of hands holding a small green seedling together",
+};
+
 const messageTemplate = {
   "festivals-of-light":
     "Hi, I'd like to book the Festivals of Light programme for my group.\n\nGroup or school name:\nNumber of children and ages:\nPreferred dates:\nFormat (60 or 90 minutes):",
@@ -56,6 +64,7 @@ const ContactPage = () => {
       <PageMeta
         title="Contact"
         description="Contact the Children's International Learning Centre in Hamilton to book a programme or ask about volunteering, membership or donations."
+        image={shareImage}
       />
       <PageHero label="We'd love to hear from you" title="Get in touch.">
         Questions about our programmes, booking, volunteering or membership?
