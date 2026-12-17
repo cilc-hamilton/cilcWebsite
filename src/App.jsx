@@ -1,34 +1,40 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
 import ScrollToTop from "./components/v2/ScrollToTop";
-import Home from "./pages/index.jsx";
-import About from "./pages/about.jsx";
-import Contact from "./pages/contact.jsx";
-import Donate from "./pages/donate.jsx";
-import Resources from "./pages/resources.jsx";
-import Joinus from "./pages/joinus.jsx";
-import Programmes from "./pages/programmes.jsx";
-import Member from "./pages/membership.jsx";
-import Support from "./pages/supporters.jsx";
-import Volunteer from "./pages/volunteer.jsx";
-import Team from "./pages/team.jsx";
-import Org from "./pages/org.jsx";
-import Books from "./pages/book.jsx";
-import Newsletters from "./pages/newsletters.jsx";
-import Videos from "./pages/videos.jsx";
 
-// V2 Pages
+// V2 home page ships in the main bundle so it renders as soon as possible;
+// the other v2 pages load when visited
 import HomePage from "./pages/v2/HomePage.jsx";
-import AboutPage from "./pages/v2/AboutPage.jsx";
-import ProgrammesPage from "./pages/v2/ProgrammesPage.jsx";
-import ResourcesPage from "./pages/v2/ResourcesPage.jsx";
-import GetInvolvedPage from "./pages/v2/GetInvolvedPage.jsx";
-import ContactPage from "./pages/v2/ContactPage.jsx";
+const AboutPage = lazy(() => import("./pages/v2/AboutPage.jsx"));
+const ProgrammesPage = lazy(() => import("./pages/v2/ProgrammesPage.jsx"));
+const ResourcesPage = lazy(() => import("./pages/v2/ResourcesPage.jsx"));
+const GetInvolvedPage = lazy(() => import("./pages/v2/GetInvolvedPage.jsx"));
+const ContactPage = lazy(() => import("./pages/v2/ContactPage.jsx"));
+
+// Old (v1) pages load only when visited, so the v2 pages don't download them
+const Home = lazy(() => import("./pages/index.jsx"));
+const About = lazy(() => import("./pages/about.jsx"));
+const Contact = lazy(() => import("./pages/contact.jsx"));
+const Donate = lazy(() => import("./pages/donate.jsx"));
+const Resources = lazy(() => import("./pages/resources.jsx"));
+const Joinus = lazy(() => import("./pages/joinus.jsx"));
+const Programmes = lazy(() => import("./pages/programmes.jsx"));
+const Member = lazy(() => import("./pages/membership.jsx"));
+const Support = lazy(() => import("./pages/supporters.jsx"));
+const Volunteer = lazy(() => import("./pages/volunteer.jsx"));
+const Team = lazy(() => import("./pages/team.jsx"));
+const Org = lazy(() => import("./pages/org.jsx"));
+const Books = lazy(() => import("./pages/book.jsx"));
+const Newsletters = lazy(() => import("./pages/newsletters.jsx"));
+const Videos = lazy(() => import("./pages/videos.jsx"));
 
 function App() {
   return (
     <>
       <Router>
         <ScrollToTop />
+        {/* the fallback only shows while a page's code downloads */}
+        <Suspense fallback={null}>
         <Routes>
           <Route exact path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -52,6 +58,7 @@ function App() {
           <Route path="/v2/get-involved" element={<GetInvolvedPage />} />
           <Route path="/v2/contact" element={<ContactPage />} />
         </Routes>
+        </Suspense>
       </Router>
     </>
   );
