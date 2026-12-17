@@ -7,10 +7,15 @@ const Button = ({
   className,
   ...props
 }) => {
+  // filled variants carry a border in their own fill colour, so they line up
+  // with the 1.5px-bordered outline variants when placed side by side
   const variantStyle = {
-    primaryPurple: "bg-royal-purple text-white",
-    primaryLime: "text-forest-green bg-pale-lime font-semibold",
-    primaryLight: "bg-warm-white text-royal-purple font-semibold",
+    primaryPurple:
+      "border-[1.5px] border-royal-purple bg-royal-purple text-white",
+    primaryLime:
+      "border-[1.5px] border-pale-lime text-forest-green bg-pale-lime font-semibold",
+    primaryLight:
+      "border-[1.5px] border-warm-white bg-warm-white text-royal-purple font-semibold",
     outlinePurple:
       "border-[1.5px] border-royal-purple text-royal-purple bg-transparent font-semibold",
     outlineLight:

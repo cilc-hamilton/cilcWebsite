@@ -1,4 +1,7 @@
 import ContentBoundary from "../../layouts/ContentBoundary";
+import Button from "./Button";
+import navLinks from "./navLinks";
+import { Link } from "react-router-dom";
 import {
   FiArrowUp,
   FiArrowUpRight,
@@ -7,13 +10,13 @@ import {
   FiMail,
   FiPhone,
 } from "react-icons/fi";
-import { FaXTwitter } from "react-icons/fa6";
-import { email, phone, socials } from "../../data/v2/contact";
+import { donateLinks, email, phone, socials } from "../../data/v2/contact";
 
 const socialHref = (name) =>
   socials.find((social) => social.name === name).href;
 
-const footerLinks = [
+// the design shows X as text only, so it has no icon
+const connectLinks = [
   {
     label: "CILC.HamOnt",
     href: socialHref("Facebook"),
@@ -27,12 +30,8 @@ const footerLinks = [
     external: true,
   },
   {
-    label: "@CILC_HamOnt",
-    desktopPrefix: "X · ",
+    label: "X · @CILC_HamOnt",
     href: socialHref("X"),
-    // the desktop design shows X as text only
-    icon: <FaXTwitter size={14} />,
-    hideIconOnDesktop: true,
     external: true,
   },
   {
@@ -54,6 +53,11 @@ const scrollToTop = () => {
   window.scrollTo({ top: 0 });
 };
 
+const footerButtonStyle = "flex min-h-[50px] items-center justify-center gap-4 px-[22px] py-3.5 text-[15px]";
+const columnLabelStyle = "text-pale-lime text-xs tracking-[1.5px] uppercase";
+const smallPrintStyle = "lg:w-auto text-warm-white/80 text-xs leading-[1.6]";
+const footerLinkStyle = "text-ivory text-[15px] hover:underline underline-offset-4";
+
 const Footer = () => {
   return (
     <footer className="bg-royal-purple w-full text-warm-white">
@@ -61,87 +65,100 @@ const Footer = () => {
         {/* extra bottom padding on mobile clears the fixed bottom navigation */}
         <ContentBoundary
           mode="section"
-          className="flex flex-col gap-10 pt-8 pb-[104px] lg:pt-10 lg:pb-8"
+          className="relative flex flex-col gap-10 pt-20 pb-[104px] lg:pt-16 lg:pb-8"
         >
-          <div className="flex justify-end">
+          {/* mobile only, in the top-right corner as in the design */}
+          <div className="absolute top-6 right-6 lg:hidden">
             <button
               onClick={scrollToTop}
-              className="flex items-center gap-2 rounded-full border border-warm-white/40 bg-transparent px-5 py-2.5 text-sm font-semibold text-warm-white cursor-pointer transition-colors hover:bg-warm-white hover:text-royal-purple"
+              className="flex items-center gap-2.5 rounded-sm border border-warm-white bg-transparent py-2.5 pr-4 pl-[18px] text-sm font-semibold text-warm-white cursor-pointer transition-colors hover:bg-warm-white hover:text-royal-purple"
             >
-              Back to top <FiArrowUp size={16} strokeWidth={2.5} />
+              Back to top <FiArrowUp size={16} strokeWidth={2} />
             </button>
           </div>
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-col gap-4 lg:max-w-[650px]">
-              <span className="text-pale-lime text-xs uppercase">
-                Contact CILC
-              </span>
-              <h2 className="text-mint-cream text-[32px] leading-10 lg:text-[46px] lg:leading-[54px] text-left">
-                Let's start a conversation.
+          <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
+            <div className="flex flex-col gap-3 lg:w-[440px]">
+              <Link to="/v2" className="flex w-fit items-center gap-3">
+                <img
+                  src="/images/v2/cilc-logo.png"
+                  alt=""
+                  loading="lazy"
+                  className="size-[42px] lg:size-[54px] shrink-0 rounded-full ring-3 ring-white"
+                />
+                <span className="font-lora font-medium text-ivory lg:text-warm-white text-sm lg:text-[19px] leading-[1.2] max-w-[151px] lg:max-w-[230px]">
+                  Children's International Learning Centre
+                </span>
+              </Link>
+              <h2 className="text-warm-white text-[28px] lg:text-[32px] leading-[1.16] tracking-[-0.6px] text-left">
+                Be part of a world of care.
               </h2>
-              <a
-                href={`mailto:${email}`}
-                className="flex w-fit items-center gap-2 text-warm-white text-xl lg:text-[25px] underline underline-offset-4 hover:opacity-80"
-              >
-                {email} <FiArrowUpRight size={22} strokeWidth={2} />
-              </a>
+              <p className="text-warm-white/85 text-[15px] leading-[1.55]">
+                Together, we can help children grow up curious, caring and
+                connected to the wider world.
+              </p>
+              <div className="flex gap-3">
+                <Link to="/v2/get-involved">
+                  <Button variant="primaryLight" className={footerButtonStyle}>
+                    Get involved
+                  </Button>
+                </Link>
+                <a
+                  href={donateLinks.canadaHelps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button variant="outlineLight" className={footerButtonStyle}>
+                    Donate <FiArrowUpRight size={18} strokeWidth={2} />
+                  </Button>
+                </a>
+              </div>
             </div>
-            <div className="flex flex-col gap-4 lg:gap-3.5">
-              <span className="text-pale-lime text-xs font-semibold uppercase lg:hidden">
-                Find us
-              </span>
-              <ul className="flex flex-col gap-4 lg:gap-3.5 list-none">
-                {footerLinks.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      {...(link.external && {
-                        target: "_blank",
-                        rel: "noopener noreferrer",
-                      })}
-                      className="flex items-center gap-3 lg:gap-2.5 text-ivory text-base lg:text-[15px] hover:opacity-80"
-                    >
-                      <span
-                        className={
-                          link.hideIconOnDesktop
-                            ? "flex size-8 items-center justify-center rounded-full bg-warm-white/15 lg:hidden"
-                            : "flex size-8 items-center justify-center rounded-full bg-warm-white/15 lg:size-4 lg:bg-transparent"
-                        }
+            <div className="flex gap-12 lg:gap-28">
+              <nav aria-label="Footer" className="flex flex-col gap-5">
+                <span className={columnLabelStyle}>Explore</span>
+                <ul className="flex flex-col gap-3.5 list-none text-[15px] leading-normal">
+                  {navLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link to={link.href} className={footerLinkStyle}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              <div className="flex flex-col gap-5">
+                <span className={columnLabelStyle}>Connect</span>
+                <ul className="flex flex-col gap-3.5 list-none text-[15px] leading-normal">
+                  {connectLinks.map((link) => (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        {...(link.external && {
+                          target: "_blank",
+                          rel: "noopener noreferrer",
+                        })}
+                        className={`flex items-center gap-2.5 whitespace-nowrap ${footerLinkStyle}`}
                       >
                         {link.icon}
-                      </span>
-                      <span>
-                        {link.desktopPrefix && (
-                          <span className="hidden lg:inline">
-                            {link.desktopPrefix}
-                          </span>
-                        )}
                         {link.label}
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
-          <div className="h-px w-full bg-warm-white/40" />
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-center gap-3">
-              <img
-                src="/images/v2/cilc-logo.png"
-                alt="CILC Logo"
-                loading="lazy"
-                className="size-[54px] shrink-0 rounded-full ring-3 ring-white"
-              />
-              <span className="font-lora font-medium text-warm-white text-[19px] leading-[1.2] max-w-[230px]">
-                Children's International Learning Centre
-              </span>
-            </div>
-            <div className="flex flex-col text-warm-white text-[13px] lg:text-xs leading-[1.6] lg:text-right">
-              <span>Hamilton, Ontario · Established 1970</span>
-              <span>Children's International Learning Centre</span>
-              <span>A not-for-profit charitable organization</span>
-            </div>
+          <div className="h-px w-full bg-white/25 lg:bg-warm-white/40" />
+          {/* text sizes sit on the <p>s: the legacy global p rule would override them */}
+          <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+            <p className={smallPrintStyle}>
+              Hamilton, Ontario · Established 1970 · A non-profit charitable
+              organization
+            </p>
+            <p className={smallPrintStyle}>
+              © {new Date().getFullYear()} Children's International Learning
+              Centre
+            </p>
           </div>
         </ContentBoundary>
       </ContentBoundary>
