@@ -179,22 +179,35 @@ const GetInvolvedPage = () => {
         </div>
       </Section>
       <Section className="bg-white" contentBoundaryClassName="lg:py-18">
-        <div className="flex flex-col gap-8">
-          <div className="flex flex-col gap-3">
+        {/* desktop: intro and stacked cards on the left, tall photo on the right;
+            mobile: intro, photo, then the cards */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-x-14 lg:gap-y-8">
+          <div className="flex flex-col gap-3 lg:col-start-1 lg:row-start-1">
             <span className="text-deep-teal text-xs font-semibold tracking-[1.4px] uppercase">
               Get involved
             </span>
             <h2 className="text-royal-purple text-[32px] leading-10 lg:text-[40px] lg:leading-12 text-left">
               Join the CILC community
             </h2>
-            <p className="text-forest-olive lg:max-w-[760px] text-sm lg:text-base">
+            <p className="text-forest-olive text-sm lg:text-base">
               The CILC is supported by volunteers, memberships, donations,
-              grants and admissions. There are many ways to help carry this
-              work forward, and two of the best are to volunteer or become a
-              member.
+              grants and admissions. There are many ways to help carry this work
+              forward, and two of the best are to volunteer or become a member.
             </p>
           </div>
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {/* the frame stretches to the full height of the left column */}
+          <div className="relative h-64 overflow-hidden rounded-[20px] sm:h-80 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-auto">
+            <img
+              src="/images/v2/join.jpg"
+              alt="A CILC member pointing to a place on a globe with children at an outdoor event"
+              width={1800}
+              height={1350}
+              loading="lazy"
+              decoding="async"
+              className="v2-img absolute inset-0 size-full object-cover object-[62%_45%]"
+            />
+          </div>
+          <div className="flex flex-col gap-5 lg:col-start-1 lg:row-start-2">
             {involvementCards.map((card) => (
               <InvolvementCard key={card.label} {...card} />
             ))}
@@ -204,8 +217,8 @@ const GetInvolvedPage = () => {
       <Section className="bg-pale-sage" contentBoundaryClassName="lg:py-20">
         <div className="flex flex-col gap-10">
           <SectionHeadingRow label="With thanks" title="Our supporters">
-            The CILC would like to thank the following partners and sponsors
-            for their generous support.
+            The CILC would like to thank the following partners and sponsors for
+            their generous support.
           </SectionHeadingRow>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {supporters.map((supporter) => (
@@ -316,7 +329,15 @@ const SectionHeadingRow = ({ label, title, children }) => {
   );
 };
 
-const InvolvementCard = ({ label, title, text, buttonLabel, to, href, color }) => {
+const InvolvementCard = ({
+  label,
+  title,
+  text,
+  buttonLabel,
+  to,
+  href,
+  color,
+}) => {
   const button = (
     <Button
       size="lg"
@@ -327,7 +348,9 @@ const InvolvementCard = ({ label, title, text, buttonLabel, to, href, color }) =
   );
 
   return (
-    <div className={cn("flex flex-col gap-4 rounded-[20px] p-8 lg:p-10", color)}>
+    <div
+      className={cn("flex flex-col gap-4 rounded-[20px] p-8 lg:p-10", color)}
+    >
       <span className="text-deep-teal text-xs font-semibold tracking-[1.4px] uppercase">
         {label}
       </span>

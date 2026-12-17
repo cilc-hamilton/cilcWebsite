@@ -138,8 +138,19 @@ const ContactPage = () => {
                 ))}
               </ContactCard>
             </div>
-            {/* Placeholder until a contact photo is provided */}
-            <div className="h-64 w-full lg:h-auto lg:w-[400px] shrink-0 rounded-[20px] bg-[#c8e6c9]" />
+            {/* the frame sets the size (stretching to the cards' height on desktop);
+                the photo fills it, centred on the hands and seedling */}
+            <div className="relative h-64 w-full lg:h-auto lg:w-[400px] shrink-0 overflow-hidden rounded-[20px]">
+              <img
+                src="/images/v2/hands-seedling.jpg"
+                alt="A circle of hands holding a small green seedling together"
+                width={900}
+                height={1350}
+                loading="lazy"
+                decoding="async"
+                className="v2-img absolute inset-0 size-full object-cover"
+              />
+            </div>
           </div>
         </div>
       </Section>
