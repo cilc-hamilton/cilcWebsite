@@ -4,7 +4,7 @@ import Section from "../../layouts/Section";
 import Button from "../../components/v2/Button";
 import PageHero from "../../components/v2/PageHero";
 import DonationCard from "../../components/v2/DonationCard";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { email, phone, socials } from "../../data/v2/contact";
@@ -66,23 +66,24 @@ const ContactPage = () => {
         className="bg-lavender-mist lg:scroll-mt-22"
         contentBoundaryClassName="lg:py-18"
       >
-        <div className="flex flex-col gap-10 lg:flex-row lg:gap-16">
-          <div className="flex w-full lg:w-[400px] shrink-0 flex-col justify-between gap-10">
-            <div className="flex flex-col gap-4">
-              <span className="text-deep-teal text-xs font-semibold tracking-[1.4px] uppercase">
-                Send a message
-              </span>
-              <h2 className="text-royal-purple text-[32px] leading-10 lg:text-[36px] lg:leading-11 text-left">
-                Tell us how we can help
-              </h2>
-              <p className="text-forest-olive text-base leading-[25px]">
-                Share a few details and our team will get back to you by email.
-              </p>
-            </div>
-            <DonationCard title="Prefer to give?" className="hidden lg:flex" />
+        {/* mobile: intro, form, donation card; desktop: intro and donation card
+            in the left column, form on the right */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[400px_1fr] lg:gap-x-16">
+          <div className="flex flex-col gap-4">
+            <span className="text-deep-teal text-xs font-semibold tracking-[1.4px] uppercase">
+              Send a message
+            </span>
+            <h2 className="text-royal-purple text-[32px] leading-10 lg:text-[36px] lg:leading-11 text-left">
+              Tell us how we can help
+            </h2>
+            <p className="text-forest-olive text-base leading-[25px]">
+              Share a few details and our team will get back to you by email.
+            </p>
           </div>
-          <ContactForm />
-          <DonationCard title="Prefer to give?" className="lg:hidden" />
+          <div className="flex lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <ContactForm />
+          </div>
+          <DonationCard title="Prefer to give?" className="lg:self-end" />
         </div>
       </Section>
       <Section className="bg-pale-sage" contentBoundaryClassName="lg:py-18">
@@ -160,6 +161,16 @@ const ContactForm = () => {
     if (messageTemplate[templateKey]) setMessage(messageTemplate[templateKey]);
   }, [templateKey]);
 
+  // Focus the name field so visitors can start typing straight away. Only on
+  // devices with a mouse/trackpad (a phone would pop its keyboard over the
+  // page) and without scrolling, so the page still opens at the top or #contact.
+  const nameRef = useRef(null);
+  useEffect(() => {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      nameRef.current?.focus({ preventScroll: true });
+    }
+  }, []);
+
   const key = import.meta.env.VITE_EMAIL_API_KEY;
 
   return (
@@ -189,6 +200,7 @@ const ContactForm = () => {
             Name
           </label>
           <input
+            ref={nameRef}
             id="name"
             type="text"
             name="name"

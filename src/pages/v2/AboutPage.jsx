@@ -458,7 +458,10 @@ const MemberCard = ({ name, initials, image, role, joined, color, bio }) => {
           )}
         >
           <div className="flex flex-col gap-1.5 pr-8">
-            <h3 className="text-warm-white text-[22px] font-normal">{name}</h3>
+            {/* the card behind already has the name as an h3 */}
+            <p className="font-lora text-warm-white text-[22px] font-normal">
+              {name}
+            </p>
             <span className="text-lavender-mist text-[13px] font-semibold">
               {role}
             </span>

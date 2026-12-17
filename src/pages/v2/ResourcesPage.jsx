@@ -124,16 +124,17 @@ const ResourcesPage = () => {
               key={category.number}
               href={category.href}
               className={cn(
-                "group flex flex-col gap-3.5 rounded-2xl p-8",
+                "group flex flex-col gap-3.5 rounded-2xl p-8 transition duration-200 hover:shadow-lg motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-purple",
                 category.color,
               )}
             >
               <span className="text-deep-teal text-[13px] font-semibold">
                 {category.number}
               </span>
-              <h2 className="text-royal-purple text-[28px] leading-9 text-left">
+              {/* a link card, not a section: the section below has the h2 */}
+              <span className="font-lora text-royal-purple text-[28px] leading-9">
                 {category.title}
-              </h2>
+              </span>
               <p className="text-forest-olive text-[15px] leading-[23px]">
                 {category.text}
               </p>
