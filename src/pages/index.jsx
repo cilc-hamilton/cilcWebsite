@@ -45,7 +45,7 @@ const Home = () => {
                 <a
                   w-full
                   className="cursor-pointer"
-                  href="flyer/2026-festivals-of-light.pdf"
+                  href="flyer/FOL%20Special_January%202027.pdf"
                 >
                   <button className="rounded-sm cursor-pointer w-full">
                     Download Invitation
@@ -58,7 +58,7 @@ const Home = () => {
               <div className="flex flex-col w-1/2 pl-4">
                 <img
                   className="w-full"
-                  src="flyer/2026-festivals-of-light.png"
+                  src="flyer/FOL%20Special_January%202027.png"
                   alt="Festivals of Light flyer"
                 ></img>
               </div>

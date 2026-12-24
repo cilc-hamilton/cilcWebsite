@@ -31,7 +31,7 @@ const Programmes = () => {
               <div className="grow max-w-200!">
                 <img
                   className="w-full"
-                  src="flyer/2026-festivals-of-light.png"
+                  src="flyer/FOL%20Special_January%202027.png"
                   alt="Festivals of Light flyer"
                 />
               </div>
@@ -39,7 +39,7 @@ const Programmes = () => {
             <br />
             <a
               className="w-full"
-              href="flyer/2026-festivals-of-light.pdf"
+              href="flyer/FOL%20Special_January%202027.pdf"
               download
             >
               <button className="w-full bg-cilcdarkblue text-white cursor-pointer">
