@@ -37,7 +37,7 @@ const Home = () => {
             <div className="flex flex-row w-full">
               <div className="flex flex-col w-1/2 pr-4 gap-4">
                 <p className="w-full text-white">
-                  Join us from October 15th, 2026 - January 28, 2027 for our
+                  Join us from October 15th, 2026 - January 29, 2027 for our
                   annual Festival of Light programme! For more information,
                   please refer to the invitation to the right, or download the
                   pdf below.
